@@ -1,0 +1,20 @@
+
+:root{
+    /*COLOR*/
+    --RED-COLOR: #c73a0f;
+    --GREEN-COLOR: #1ea475;
+    --ROSE-50-COLOR: #fcf9f7;
+    --ROSE-100: #f4edeb;
+    --ROSE-300: #c9aea6;
+    --ROSE-400: #ad8985;
+    --ROSE-500: #87635a;
+    --ROSE-900: #260f08;
+
+    /*FONT-SIZE*/
+    --FS-SMALL: 16px;
+
+    /*FONT-WEIGHT*/
+    --FW-400: 400;
+    --FW-600: 600;
+    --FW-700: 700;
+}
