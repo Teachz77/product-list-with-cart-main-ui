@@ -1,9 +1,9 @@
-
+/*DEFAULT & MOBILE FIRST APPROACH*/ 
 :root{
     /*COLOR*/
     --RED-COLOR: #c73a0f;
     --GREEN-COLOR: #1ea475;
-    --ROSE-50-COLOR: #fcf9f7;
+    --ROSE-50: #fcf9f7;
     --ROSE-100: #f4edeb;
     --ROSE-300: #c9aea6;
     --ROSE-400: #ad8985;
@@ -12,9 +12,239 @@
 
     /*FONT-SIZE*/
     --FS-SMALL: 16px;
+    --FS-MEDIUM: 24px;
+    --FS-LARGE: 32px;
 
     /*FONT-WEIGHT*/
     --FW-400: 400;
     --FW-600: 600;
     --FW-700: 700;
+}
+
+@font-face {
+    font-family: 'Red-Hat';
+    src: url(/assets/fonts/RedHatText-VariableFont_wght.ttf);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+body{
+    font-family: 'Red-Hat';
+    background-color: var(--ROSE-100);
+}
+
+img{
+    max-width: 100%;
+    display: block;
+    font-style: italic;
+}
+
+.wrapper{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3em;
+    padding: 3em 1.5em;
+}
+
+.title{
+    font-size: var(--FS-LARGE);
+    font-weight: var(--FW-700);
+    color: var(--ROSE-900);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/*PRODUCT-LIST*/
+
+.product-list{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2em;
+}
+
+/*CARD*/
+
+.card{
+    display: grid;
+}
+
+.card-image-container img{
+    border-radius: 8px;
+}
+
+.btn-container{
+    position: relative;
+    top: -2em;
+    display: flex;
+    justify-content: center;
+}
+
+.add-to-cart-btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 170px;
+    padding: 0.7em 2em;
+    border-radius: 40px;
+    border: 1px solid var(--RED-COLOR);
+}
+
+.quantity-control{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 150px;
+    padding: 0.7em 2em;
+    border-radius: 40px;
+    background-color: var(--RED-COLOR);
+}
+
+.decrease-btn{
+    background-color: var(--RED-COLOR);
+    padding: 5px;
+    border: none;
+}
+
+.increase-btn{
+    background-color: var(--RED-COLOR);
+    border: none;
+}
+
+.quantity-num{
+    font-size: var(--FS-SMALL);
+    color: var(--ROSE-100);
+}
+
+.product-info{
+    display: grid;
+    gap: 5px;
+}
+
+.product-info p{
+    color: var(--ROSE-400);
+}
+
+.product-info h2{
+    color: var(--ROSE-900);
+}
+
+.product-info h3{
+    color: var(--RED-COLOR);
+}
+
+/*YOUR CART*/
+
+.your-cart{
+    display: grid;
+    gap: 10px;
+    background-color: var(--ROSE-50);
+    padding: 2em;
+    border-radius: 8px;
+}
+
+.your-cart h3{
+    font-size: var(--FS-MEDIUM);
+    font-weight: var(--FW-700);
+    color: var(--RED-COLOR);
+}
+
+.cart-content{
+    display: grid;
+    gap: 15px;
+}
+
+.cart-empty {
+    justify-items: center;
+    text-align: center;
+}
+
+.cart-item{
+    display: flex;
+    justify-content: space-between;
+    padding: 1em 0;
+    border-bottom: 1px solid var(--ROSE-300);
+}
+
+.item-name{
+    font-size: var(--FS-SMALL);
+    font-weight: var(--FW-700);
+    margin-bottom: 5px;
+}
+
+.item-quantity{
+    font-weight: var(--FW-600);
+    color: var(--RED-COLOR);
+}
+
+.item-total{
+    color: var(--ROSE-500);
+}
+
+.remove-item-btn{
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--ROSE-400);
+    border-radius: 50%;
+    background-color: var(--ROSE-50);
+}
+
+.remove-item-btn img{
+    padding: 2px;
+}
+
+.cart-total{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2em 0;
+}
+
+.cart-total p{
+    font-size: var(--FS-SMALL);
+}
+
+.cart-total h3{
+    font-size: var(--FS-MEDIUM);
+    color: var(--ROSE-900);
+}
+
+.carbon-neutral{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1em;
+    background-color: var(--ROSE-100);
+    border-radius: 8px;
+    font-size: var(--FS-SMALL);
+}
+
+.carbon-neutral span{
+    font-weight: bold;
+}
+
+.confirm-order-btn{
+    width: 100%;
+    padding: 1em;
+    border-radius: 40px;
+    border: none;
+    background-color: var(--RED-COLOR);
+    color: var(--ROSE-50);
 }
