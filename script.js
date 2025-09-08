@@ -25,7 +25,11 @@ const createProductCard = (product) => {
 
     cardDiv.innerHTML = `
         <div class="card-image-container">
+        <picture>
+            <source media="(min-width: 1000px)" srcset="${product.image.desktop}">
+            <source media="(min-width: 700px)" srcset="${product.image.tablet}">
             <img src="${product.image.mobile}" alt="${product.name}">
+        </picture>
         </div>
         <div class="btn-container">
             <button class="add-to-cart-btn">
@@ -68,6 +72,8 @@ const createProductCard = (product) => {
     return cardDiv; 
 };
 
+
+//ADD TO CART
 const addToCart = (product) => {
     const existingItem = cart.find(item => item.name === product.name);
     if (!existingItem){
@@ -76,6 +82,8 @@ const addToCart = (product) => {
     renderCart();
 }
 
+
+//UPDATE CART ITEM
 const updateCartItemQuantity = (productName, change) => {
     const itemIndex = cart.findIndex(item => item.name === productName);
 
@@ -97,6 +105,8 @@ const updateCartItemQuantity = (productName, change) => {
     renderCart();
 }
 
+
+//RENDER CART
 const renderCart = () => {
     const cartItemsContainer = document.getElementById('cart-items');
     const cartEmptyView = document.getElementById('cart-empty');
@@ -105,6 +115,7 @@ const renderCart = () => {
     const amountCartEl = document.getElementById('amount-cart');
     const carbonNeutral = document.getElementById('carbon-neutral');
     const confirmOrderBtn = document.getElementById('confirm-order-btn');
+    const orderConfirmed = document.getElementById('modal');
 
     cartItemsContainer.innerHTML = ''; 
 
@@ -153,7 +164,49 @@ const renderCart = () => {
             updateCartItemQuantity(productName, -Infinity);
         };
     });
+
+    confirmOrderBtn.addEventListener('click', () => {
+        populateOrderConfirmation();
+        orderConfirmed.style.display = "flex";
+    });
+ 
 };
+
+//ORDER CONFIRMATION//
+const populateOrderConfirmation = () => {
+    const orderListContainer = document.getElementById('order-list-modal');
+    const orderTotalContainer = document.getElementById('order-total-modal');
+    orderListContainer.innerHTML = '';
+    orderTotalContainer.innerHTML = '';
+
+    let finalTotal = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        finalTotal += itemTotal;
+
+        const orderItem = document.createElement('div');
+        orderItem.className = 'order-item-modal';
+        orderItem.innerHTML = `
+            <img src="${item.image.thumbnail}" alt="${item.name}">
+            <div class="order-item-details-modal">
+                <p class="item-name-modal">${item.name}</p>
+                <p>
+                    <span class="item-quantity-modal">${item.quantity}x</span> 
+                    <span class="item-price-per-modal">@ $${item.price.toFixed(2)}</span>
+                </p>
+            </div>
+            <p class="item-total-price-modal">$${itemTotal.toFixed(2)}</p>
+        `;
+        orderListContainer.appendChild(orderItem);
+    });
+
+    orderTotalContainer.innerHTML = `
+        <p>Order Total</p>
+        <h3>$${finalTotal.toFixed(2)}</h3>
+    `;
+};
+
 
 //APP INITIALIZATION//
 const initializeApp = async () => {
@@ -173,5 +226,19 @@ const initializeApp = async () => {
         productListContainer.innerHTML = '<p>Sorry, the products could not be loaded at this time.</p>';
     }
     renderCart();
+
+    const startNewOrderBtn = document.getElementById('start-new-order-btn');
+        const modal = document.getElementById('modal');
+
+        startNewOrderBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            cart = [];
+            document.querySelectorAll('.card.in-cart').forEach(card => {
+                card.classList.remove('in-cart');
+                card.querySelector('.add-to-cart-btn').classList.remove('hidden');
+                card.querySelector('.quantity-control').classList.add('hidden');
+            });
+            renderCart();
+        });
 };
 initializeApp();
